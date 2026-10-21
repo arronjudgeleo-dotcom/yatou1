@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>呼叫鴨頭！</title>
+    <title>你最近還好嗎.</title>
 
     <style>
         * {
@@ -59,7 +59,7 @@
         }
 
         .img-container img {
-            width: 160px;
+            width: 170px;
             max-width: 70%;
             height: auto;
             border-radius: 15px;
@@ -112,6 +112,51 @@
             color: #bbb;
         }
 
+        /* =========================
+           不要按鈕後出現的文字區
+        ========================= */
+
+        #thinking-box {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #f0dfe3;
+        }
+
+        .thinking-title {
+            color: #b87886;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #thinking-text {
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            padding: 13px;
+            border-radius: 12px;
+            border: 1px solid #ead6db;
+            background: #fffafa;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #555;
+            outline: none;
+        }
+
+        #thinking-text:focus {
+            border-color: #dca5b1;
+        }
+
+        #thinking-send {
+            margin-top: 10px;
+            background: #d99daa;
+            color: white;
+            border: none;
+        }
+
+        /* =========================
+           表單
+        ========================= */
+
         .form-group {
             text-align: left;
             margin-bottom: 22px;
@@ -125,7 +170,8 @@
             font-size: 0.92rem;
         }
 
-        /* 日期按鈕 */
+        /* 日期 */
+
         #calendar-open-btn {
             background: #fff;
             color: #666;
@@ -151,6 +197,8 @@
             line-height: 1.5;
         }
 
+        /* 選項 */
+
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -173,6 +221,29 @@
             accent-color: #d99daa;
         }
 
+        /* 自己輸入 */
+
+        #custom-activity-box {
+            margin-top: 10px;
+        }
+
+        #custom-activity {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ead6db;
+            background: #fffafa;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        #custom-activity:focus {
+            border-color: #dca5b1;
+        }
+
+        /* 發送 */
+
         #send-btn {
             background: #d99daa;
             color: white;
@@ -181,12 +252,13 @@
             box-shadow: none;
         }
 
-        #send-btn:hover {
+        #send-btn:hover,
+        #thinking-send:hover {
             background: #cf8e9c;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
         /* =========================
@@ -274,11 +346,6 @@
             border: 1px solid #dda4b0;
         }
 
-        .calendar-day.disabled {
-            color: #ddd;
-            cursor: default;
-        }
-
         .calendar-actions {
             display: flex;
             gap: 10px;
@@ -317,46 +384,69 @@
 
 <div class="container">
 
-    <!-- 第一頁 -->
+    <!-- =========================
+         第一頁
+    ========================= -->
+
     <div id="quiz-screen">
 
-        <h1>久沒見，要不要出來</h1>
+        <h1>你最近還好嗎.</h1>
 
         <p class="subtitle">
-            只是想看看最近的妳 🐥
+            🐱
         </p>
 
         <div class="img-container">
+
+            <!-- 小貓 GIF -->
             <img
-                src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZxbDV4cnpxNDU4OHBqcnpxbWNvOWdqamc0OXJocjJtd3Nsd2I5YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vA73L35sB1a3A/giphy.gif"
-                alt="Q版可愛鴨子"
+                src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+                alt="可愛小貓"
             >
+
         </div>
 
         <div class="buttons">
 
             <button id="yes-btn">
-                好啊揪 ✨
+                行
             </button>
 
             <button id="no-btn">
-                才不要 🙄
+                我不要
             </button>
 
         </div>
 
-        <p class="footer-note">
-            invitation
-        </p>
+        <!-- 點我不要後出現 -->
+        <div id="thinking-box" class="hidden">
+
+            <div class="thinking-title">
+                在想什麼
+            </div>
+
+            <textarea
+                id="thinking-text"
+                placeholder="想說什麼就打什麼..."
+            ></textarea>
+
+            <button id="thinking-send">
+                送出
+            </button>
+
+        </div>
 
     </div>
 
 
-    <!-- 第二頁 -->
+    <!-- =========================
+         第二頁
+    ========================= -->
+
     <div id="selection-screen" class="hidden">
 
         <h1 style="color:#b87886;">
-            那來挑個時間吧 🐥
+            那來挑個時間吧 🐱
         </h1>
 
         <p class="subtitle">
@@ -365,6 +455,7 @@
 
 
         <!-- 日期 -->
+
         <div class="form-group">
 
             <label class="title">
@@ -383,6 +474,7 @@
 
 
         <!-- 時段 -->
+
         <div class="form-group">
 
             <label class="title">
@@ -433,6 +525,7 @@
 
 
         <!-- 活動 -->
+
         <div class="form-group">
 
             <label class="title">
@@ -467,6 +560,43 @@
                     >
                     到處晃晃 🚶
                 </label>
+
+                <!-- 隨便給你選 -->
+
+                <label class="option-item">
+                    <input
+                        type="checkbox"
+                        name="activity"
+                        value="隨便給你選"
+                    >
+                    隨便給你選
+                </label>
+
+                <!-- 自己輸入 -->
+
+                <label class="option-item">
+                    <input
+                        type="checkbox"
+                        id="custom-activity-check"
+                        name="activity"
+                        value="自己輸入"
+                    >
+                    自己輸入 ✏️
+                </label>
+
+            </div>
+
+
+            <div
+                id="custom-activity-box"
+                class="hidden"
+            >
+
+                <input
+                    type="text"
+                    id="custom-activity"
+                    placeholder="想去哪裡或想做什麼？"
+                >
 
             </div>
 
@@ -570,24 +700,21 @@
     const sendBtn =
         document.getElementById("send-btn");
 
-    const calendarOverlay =
-        document.getElementById("calendar-overlay");
+    const thinkingBox =
+        document.getElementById("thinking-box");
 
-    const calendarDays =
-        document.getElementById("calendar-days");
+    const thinkingText =
+        document.getElementById("thinking-text");
 
-    const calendarTitle =
-        document.getElementById("calendar-title");
-
-    const selectedDatesText =
-        document.getElementById("selected-dates");
+    const thinkingSend =
+        document.getElementById("thinking-send");
 
     let yesScale = 1;
 
 
     /* =========================
-       不要按鈕
-    ========================= */
+       「我不要」
+       ========================= */
 
     noBtn.addEventListener("click", () => {
 
@@ -596,17 +723,24 @@
         yesBtn.style.transform =
             `scale(${yesScale})`;
 
-        const x =
-            Math.random() *
-            (window.innerWidth -
+
+        const maxX =
+            window.innerWidth -
             noBtn.offsetWidth -
-            40);
+            40;
+
+        const maxY =
+            window.innerHeight -
+            noBtn.offsetHeight -
+            40;
+
+
+        const x =
+            Math.random() * Math.max(maxX, 20);
 
         const y =
-            Math.random() *
-            (window.innerHeight -
-            noBtn.offsetHeight -
-            40);
+            Math.random() * Math.max(maxY, 20);
+
 
         noBtn.style.position = "fixed";
 
@@ -616,20 +750,53 @@
         noBtn.style.top =
             `${Math.max(20, y)}px`;
 
+
+        /* 顯示「在想什麼」 */
+
+        thinkingBox.classList.remove(
+            "hidden"
+        );
+
     });
 
 
     /* =========================
-       進入第二頁
-    ========================= */
+       「行」
+       ========================= */
 
     yesBtn.addEventListener("click", () => {
 
         quizScreen.classList.add("hidden");
 
-        selectionScreen.classList.remove("hidden");
+        selectionScreen.classList.remove(
+            "hidden"
+        );
 
     });
+
+
+    /* =========================
+       「我不要」→ 直接傳簡訊
+    ========================= */
+
+    thinkingSend.addEventListener(
+        "click",
+        () => {
+
+            const text =
+                thinkingText.value.trim();
+
+
+            const messageText =
+                text
+                    ? `你最近還好嗎.\n\n你說：${text}`
+                    : `你最近還好嗎.`;
+
+
+            openSMS(messageText);
+
+        }
+    );
 
 
     /* =========================
@@ -645,10 +812,15 @@
             1
         );
 
-    let selectedDates = new Set();
+    let selectedDates =
+        new Set();
 
 
-    function dateKey(year, month, day) {
+    function dateKey(
+        year,
+        month,
+        day
+    ) {
 
         return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
@@ -663,17 +835,36 @@
         const month =
             calendarMonth.getMonth();
 
-        calendarTitle.textContent =
+
+        document.getElementById(
+            "calendar-title"
+        ).textContent =
             `${year} 年 ${month + 1} 月`;
 
-        calendarDays.innerHTML = "";
+
+        const daysContainer =
+            document.getElementById(
+                "calendar-days"
+            );
+
+
+        daysContainer.innerHTML = "";
 
 
         const firstDay =
-            new Date(year, month, 1).getDay();
+            new Date(
+                year,
+                month,
+                1
+            ).getDay();
+
 
         const daysInMonth =
-            new Date(year, month + 1, 0).getDate();
+            new Date(
+                year,
+                month + 1,
+                0
+            ).getDate();
 
 
         /* 前面的空白 */
@@ -687,7 +878,9 @@
             const empty =
                 document.createElement("div");
 
-            calendarDays.appendChild(empty);
+            daysContainer.appendChild(
+                empty
+            );
 
         }
 
@@ -703,15 +896,21 @@
             const button =
                 document.createElement("button");
 
+
             button.className =
                 "calendar-day";
+
 
             button.textContent =
                 day;
 
 
             const key =
-                dateKey(year, month, day);
+                dateKey(
+                    year,
+                    month,
+                    day
+                );
 
 
             if (
@@ -727,6 +926,7 @@
 
             const today =
                 new Date();
+
 
             if (
                 year === today.getFullYear() &&
@@ -749,11 +949,15 @@
                         selectedDates.has(key)
                     ) {
 
-                        selectedDates.delete(key);
+                        selectedDates.delete(
+                            key
+                        );
 
                     } else {
 
-                        selectedDates.add(key);
+                        selectedDates.add(
+                            key
+                        );
 
                     }
 
@@ -763,7 +967,9 @@
             );
 
 
-            calendarDays.appendChild(button);
+            daysContainer.appendChild(
+                button
+            );
 
         }
 
@@ -773,120 +979,179 @@
     /* 打開月曆 */
 
     document
-        .getElementById("calendar-open-btn")
-        .addEventListener("click", () => {
+        .getElementById(
+            "calendar-open-btn"
+        )
+        .addEventListener(
+            "click",
+            () => {
 
-            calendarMonth =
-                new Date(
-                    now.getFullYear(),
-                    now.getMonth(),
-                    1
-                );
+                renderCalendar();
 
-            renderCalendar();
+                document
+                    .getElementById(
+                        "calendar-overlay"
+                    )
+                    .classList.remove(
+                        "hidden"
+                    );
 
-            calendarOverlay.classList.remove(
-                "hidden"
-            );
-
-        });
+            }
+        );
 
 
     /* 上個月 */
 
     document
-        .getElementById("prev-month")
-        .addEventListener("click", () => {
+        .getElementById(
+            "prev-month"
+        )
+        .addEventListener(
+            "click",
+            () => {
 
-            calendarMonth.setMonth(
-                calendarMonth.getMonth() - 1
-            );
+                calendarMonth.setMonth(
+                    calendarMonth.getMonth() - 1
+                );
 
-            renderCalendar();
+                renderCalendar();
 
-        });
+            }
+        );
 
 
     /* 下個月 */
 
     document
-        .getElementById("next-month")
-        .addEventListener("click", () => {
+        .getElementById(
+            "next-month"
+        )
+        .addEventListener(
+            "click",
+            () => {
 
-            calendarMonth.setMonth(
-                calendarMonth.getMonth() + 1
-            );
+                calendarMonth.setMonth(
+                    calendarMonth.getMonth() + 1
+                );
 
-            renderCalendar();
+                renderCalendar();
 
-        });
+            }
+        );
 
 
     /* 取消 */
 
     document
-        .getElementById("calendar-cancel")
-        .addEventListener("click", () => {
+        .getElementById(
+            "calendar-cancel"
+        )
+        .addEventListener(
+            "click",
+            () => {
 
-            calendarOverlay.classList.add(
-                "hidden"
-            );
+                document
+                    .getElementById(
+                        "calendar-overlay"
+                    )
+                    .classList.add(
+                        "hidden"
+                    );
 
-        });
+            }
+        );
 
 
     /* 完成 */
 
     document
-        .getElementById("calendar-done")
-        .addEventListener("click", () => {
+        .getElementById(
+            "calendar-done"
+        )
+        .addEventListener(
+            "click",
+            () => {
 
-            calendarOverlay.classList.add(
-                "hidden"
-            );
+                document
+                    .getElementById(
+                        "calendar-overlay"
+                    )
+                    .classList.add(
+                        "hidden"
+                    );
 
-            updateSelectedDates();
 
-        });
+                updateSelectedDates();
+
+            }
+        );
 
 
     function updateSelectedDates() {
 
-        if (selectedDates.size === 0) {
-
-            selectedDatesText.textContent =
-                "尚未選擇日期";
-
-            return;
-
-        }
-
-
-        const sorted =
-            Array.from(selectedDates)
-                .sort();
-
-
         const display =
-            sorted.map(date => {
+            Array.from(selectedDates)
+                .sort()
+                .map(date => {
 
-                const parts =
-                    date.split("-");
+                    const parts =
+                        date.split("-");
 
-                return `${Number(parts[1])}/${Number(parts[2])}`;
+                    return `${Number(parts[1])}/${Number(parts[2])}`;
 
-            });
+                });
 
 
-        selectedDatesText.textContent =
-            "已選擇： " +
-            display.join("、");
+        document.getElementById(
+            "selected-dates"
+        ).textContent =
+            display.length
+                ? "已選擇： " +
+                  display.join("、")
+                : "尚未選擇日期";
 
     }
 
 
     /* =========================
-       發送簡訊
+       自己輸入
+    ========================= */
+
+    const customCheck =
+        document.getElementById(
+            "custom-activity-check"
+        );
+
+    const customBox =
+        document.getElementById(
+            "custom-activity-box"
+        );
+
+
+    customCheck.addEventListener(
+        "change",
+        () => {
+
+            if (customCheck.checked) {
+
+                customBox.classList.remove(
+                    "hidden"
+                );
+
+            } else {
+
+                customBox.classList.add(
+                    "hidden"
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================
+       最後送簡訊
     ========================= */
 
     sendBtn.addEventListener(
@@ -903,29 +1168,57 @@
                 );
 
 
-            const selectedActivities =
+            let selectedActivities =
                 Array.from(
                     document.querySelectorAll(
                         'input[name="activity"]:checked'
                     )
-                ).map(
+                )
+                .map(
                     cb => cb.value
                 );
 
 
+            /* 自己輸入 */
+
+            if (
+                customCheck.checked &&
+                document.getElementById(
+                    "custom-activity"
+                ).value.trim()
+            ) {
+
+                selectedActivities =
+                    selectedActivities.filter(
+                        item =>
+                            item !== "自己輸入"
+                    );
+
+
+                selectedActivities.push(
+                    document.getElementById(
+                        "custom-activity"
+                    ).value.trim()
+                );
+
+            }
+
+
             const dateText =
                 selectedDates.size > 0
-                    ? Array.from(selectedDates)
-                        .sort()
-                        .map(date => {
+                    ? Array.from(
+                        selectedDates
+                    )
+                    .sort()
+                    .map(date => {
 
-                            const parts =
-                                date.split("-");
+                        const parts =
+                            date.split("-");
 
-                            return `${Number(parts[1])}/${Number(parts[2])}`;
+                        return `${Number(parts[1])}/${Number(parts[2])}`;
 
-                        })
-                        .join("、")
+                    })
+                    .join("、")
                     : "再跟你說";
 
 
@@ -941,35 +1234,47 @@
                     : "隨便，你決定";
 
 
-            const phoneNumber =
-                "0989255266";
-
-
             const messageText =
-`鴨頭：揪吧！
+`行！
 📅 日期：${dateText}
 ⏰ 時段：${periodText}
 🍔 想幹嘛：${activityText}`;
 
 
-            const ua =
-                navigator.userAgent.toLowerCase();
-
-            const isiOS =
-                /iphone|ipad|ipod/.test(ua);
-
-
-            const smsUrl =
-                isiOS
-                    ? `sms:${phoneNumber}&body=${encodeURIComponent(messageText)}`
-                    : `sms:${phoneNumber}?body=${encodeURIComponent(messageText)}`;
-
-
-            window.location.href =
-                smsUrl;
+            openSMS(messageText);
 
         }
     );
+
+
+    /* =========================
+       開啟簡訊
+       ========================= */
+
+    function openSMS(messageText) {
+
+        const phoneNumber =
+            "0989255266";
+
+
+        const ua =
+            navigator.userAgent.toLowerCase();
+
+
+        const isiOS =
+            /iphone|ipad|ipod/.test(ua);
+
+
+        const smsUrl =
+            isiOS
+                ? `sms:${phoneNumber}&body=${encodeURIComponent(messageText)}`
+                : `sms:${phoneNumber}?body=${encodeURIComponent(messageText)}`;
+
+
+        window.location.href =
+            smsUrl;
+
+    }
 
 </script>
 
